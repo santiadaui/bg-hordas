@@ -1474,7 +1474,7 @@ const CODIGO=/^[a-z0-9]{10}$/,leeS=()=>{try{return sessionStorage.getItem('bgdos
 const invitado=pideS&&pideS!==leeS()?pideS:null,azar=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('');
 const sala=pideS||(CODIGO.test(leeS()||'')?leeS():azar(10));if(!invitado){try{sessionStorage.setItem('bgdos-sala',sala)}catch(e){}history.replaceState(null,'','#sala-'+sala)}
 addEventListener('hashchange',()=>location.reload());
-const ENLACE=location.href.split('#')[0]+'#sala-'+sala,PRE='bg-hordas-',SERV=self.__MQTT||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const ENLACE=location.href.split('#')[0]+'#sala-'+sala,PRE='bg-hordas-',SERV=self.__MQTT||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
 function salaDirecta(){let f=null,con=null,mio={},peer=null,otro=null,ult=0,ultD=-1e9;const yo=RED.yo=azar(12),abierta=()=>!!(con&&con.open);RED.estado='si';
  const avisa=(k,q)=>f&&f({peers:[{peer:yo,sameTab:true,kind:'viewer',presence:mio}],joined:[],updated:[],left:[],[k]:[q]}),fuera=()=>{if(otro){const v=otro;otro=null;avisa('left',{peer:v})}};
  // m = {i: quién, d: estado, x: se va}. Solo cabe otro jugador
